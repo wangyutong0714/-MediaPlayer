@@ -1,0 +1,36 @@
+# .NET 构建输出
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+
+# VS 用户文件
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# IDE 文件
+.idea/
+*.swp
+*.swo
+*~
+
+# 播放列表缓存
+last_playlist.m3u8
+
+# 数据库文件
+*.db
+*.sqlite
+
+# 日志文件
+*.log
+
+# 作业文档（原始模板）
+*.docx
+*.doc
+
+# 导出的文本
+/tmp/
