@@ -18,8 +18,8 @@ public class VisualizationControl : Control
 
     // 主题色
     private readonly Color _bgColor = Color.FromArgb(24, 24, 24);
-    private readonly Color _barBaseColor = Color.FromArgb(0, 120, 215);
-    private readonly Color _barPeakColor = Color.FromArgb(0, 200, 255);
+    private readonly Color _barBaseColor = Color.FromArgb(66, 133, 244);
+    private readonly Color _barPeakColor = Color.FromArgb(100, 200, 255);
 
     public VisualizationControl()
     {

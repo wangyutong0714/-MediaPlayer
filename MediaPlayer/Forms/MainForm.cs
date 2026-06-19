@@ -55,12 +55,18 @@ public partial class MainForm : Form
     // 更新UI定时器
     private System.Windows.Forms.Timer _uiTimer = null!;
 
-    // 主题色
-    private readonly Color _darkBg = Color.FromArgb(24, 24, 24);
-    private readonly Color _panelBg = Color.FromArgb(32, 32, 32);
-    private readonly Color _accentColor = Color.FromArgb(0, 120, 215);
-    private readonly Color _fgColor = Color.FromArgb(220, 220, 220);
-    private readonly Color _dimColor = Color.FromArgb(140, 140, 140);
+    // 主题色（参考 ReaLTaiizor Dungeon 暗色主题配色）
+    private readonly Color _darkBg = Color.FromArgb(30, 30, 30);
+    private readonly Color _panelBg = Color.FromArgb(38, 38, 38);
+    private readonly Color _accentColor = Color.FromArgb(66, 133, 244);  // 谷歌蓝，更醒目
+    private readonly Color _accentLight = Color.FromArgb(100, 160, 255);
+    private readonly Color _fgColor = Color.FromArgb(230, 230, 230);
+    private readonly Color _dimColor = Color.FromArgb(150, 150, 150);
+    private readonly Color _borderColor = Color.FromArgb(60, 60, 60);
+    private readonly Color _btnHover = Color.FromArgb(55, 55, 55);
+    private readonly Color _btnPlayBg = Color.FromArgb(66, 133, 244);
+    private readonly Color _btnPlayHover = Color.FromArgb(80, 150, 255);
+    private readonly Color _highlightBlue = Color.FromArgb(66, 133, 244);
 
     // 播放模式
     private enum PlayMode { Normal, RepeatOne, Shuffle }
@@ -232,10 +238,10 @@ public partial class MainForm : Form
         };
 
         // 控制按钮
-        _btnPrev = CreateControlButton("⏮", 200, 180);
-        _btnPlayPause = CreateControlButton("▶", 280, 170, new Size(60, 50));
-        _btnStop = CreateControlButton("⏹", 360, 180);
-        _btnNext = CreateControlButton("⏭", 440, 180);
+        _btnPrev = CreateControlButton("⏮", 230, 175);
+        _btnPlayPause = CreateControlButton("▶", 310, 165, new Size(65, 50));
+        _btnStop = CreateControlButton("⏹", 395, 175);
+        _btnNext = CreateControlButton("⏭", 465, 175);
 
         // 音量控制
         _lblVolume = new Label
@@ -385,16 +391,24 @@ public partial class MainForm : Form
         var btn = new Button
         {
             Text = text,
-            Font = new Font("Segoe UI", 16f),
+            Font = new Font("Segoe UI", 18f, FontStyle.Regular),
             FlatStyle = FlatStyle.Flat,
             ForeColor = _fgColor,
-            BackColor = Color.FromArgb(40, 40, 40),
-            FlatAppearance = { BorderSize = 0, MouseOverBackColor = Color.FromArgb(60, 60, 60) },
+            BackColor = Color.FromArgb(45, 45, 45),
+            FlatAppearance = { BorderSize = 0, MouseOverBackColor = _btnHover },
             Location = new Point(x, y),
-            Size = size ?? new Size(50, 40),
+            Size = size ?? new Size(55, 42),
             Cursor = Cursors.Hand,
             TextAlign = ContentAlignment.MiddleCenter
         };
+        // 播放按钮用醒目的蓝色
+        if (text == "▶" || text == "⏸")
+        {
+            btn.BackColor = _btnPlayBg;
+            btn.FlatAppearance.MouseOverBackColor = _btnPlayHover;
+            btn.Size = size ?? new Size(65, 50);
+            btn.Font = new Font("Segoe UI", 22f, FontStyle.Regular);
+        }
         return btn;
     }
 
@@ -684,7 +698,7 @@ public partial class MainForm : Form
         for (int i = 0; i < _listPlaylist.Items.Count; i++)
         {
             _listPlaylist.Items[i].BackColor = (i == _currentIndex)
-                ? Color.FromArgb(0, 80, 160)
+                ? _highlightBlue
                 : Color.FromArgb(38, 38, 38);
         }
     }

@@ -17,7 +17,7 @@ public class ModernTitleBar : Control
     private readonly Color _fgColor = Color.FromArgb(200, 200, 200);
     private readonly Color _hoverColor = Color.FromArgb(50, 50, 50);
     private readonly Color _closeHoverColor = Color.FromArgb(196, 43, 28);
-    private readonly Color _accentColor = Color.FromArgb(0, 120, 215);
+    private readonly Color _accentColor = Color.FromArgb(66, 133, 244);
 
     private bool _closeHovered;
     private bool _maxHovered;
@@ -51,10 +51,6 @@ public class ModernTitleBar : Control
     {
         base.OnCreateControl();
         _targetForm = FindForm();
-        if (_targetForm != null)
-        {
-            _targetForm.FormBorderStyle = FormBorderStyle.Sizable;
-        }
     }
 
     private Form? _targetForm;

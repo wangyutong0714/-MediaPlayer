@@ -113,5 +113,5 @@
 
 ## 7. 项目仓库地址
 
-- GitHub: https://github.com/[your-username]/MediaPlayer
+- GitHub: https://github.com/[你的GitHub用户名]/MediaPlayer
 - 本地路径: `C:\Users\WangYutong\Desktop\Windows期末作业\MediaPlayer`

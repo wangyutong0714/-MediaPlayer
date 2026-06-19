@@ -34,3 +34,21 @@ last_playlist.m3u8
 
 # 导出的文本
 /tmp/
+
+# 辅助脚本（生成文档用，非项目源码）
+*.ps1
+fill_*.py
+generate_final.py
+insert_*.py
+screenshot_app.py
+clean_screenshots.py
+update_ui_section.py
+
+# 截图和个人文件
+screenshots/
+/1.png
+/200af38d89220f70ef922ebd7d54d2ff.png
+
+# 生成的论文文件
+/Windows程序设计期末论文_完整版.docx
+/Windows程序设计期末论文.md
